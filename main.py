@@ -116,16 +116,6 @@ async def ses_akisi(websocket: WebSocket, musteri_id: int):
         metin = evt.result.text.strip()
         if metin:
             print(f"[MÜŞTERİ]: {metin}")
-            # Barge-in: Kullanıcı konuşmaya başladığında AI'ı sustur
-            loop.call_soon_threadsafe(lambda: asyncio.create_task(websocket.send_text("CONTROL:STOP_AUDIO")))
-            
-            # Eski mesajları temizle (isteğe bağlı, konuşma sırası karışmasın diye)
-            while not mesaj_kuyrugu.empty():
-                try:
-                    mesaj_kuyrugu.get_nowait()
-                except:
-                    break
-            
             loop.call_soon_threadsafe(lambda: mesaj_kuyrugu.put_nowait(metin))
             loop.call_soon_threadsafe(lambda: asyncio.create_task(websocket.send_text(f"USER:{metin}")))
 
