@@ -1,0 +1,8 @@
+azure-cognitiveservices-speech
+groq
+python-dotenv
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+pydantic-settings
